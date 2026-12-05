@@ -1,0 +1,11 @@
+<footer class="bg-dark text-secondary py-3 mt-5 border-top border-secondary">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small">
+        <span>AeroGrid Autonomous Inspection Platform &copy; 2026</span>
+        <div class="d-flex gap-3 mt-2 mt-md-0">
+            <a href="{% url 'missions:home' %}" class="text-secondary text-decoration-none">Home</a>
+            <a href="{% url 'fleet:drone_list' %}" class="text-secondary text-decoration-none">Fleet</a>
+            <a href="{% url 'missions:mission_list' %}" class="text-secondary text-decoration-none">Missions</a>
+            <a href="{% url 'api:drone_list_api' %}" class="text-secondary text-decoration-none">API</a>
+        </div>
+    </div>
+</footer>

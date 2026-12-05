@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Sensor Payloads | AeroGrid{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Optical & LiDAR Payloads</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'fleet:sensor_create' %}" class="btn btn-primary btn-sm">+ Add Sensor Payload</a>
+    {% endif %}
+</div>
+<div class="table-responsive">
+    <table class="table table-striped bg-white border">
+        <thead class="table-dark">
+            <tr><th>Designation</th><th>Class</th><th>Weight</th><th>Specification</th></tr>
+        </thead>
+        <tbody>
+            {% for sensor in sensors %}
+                <tr>
+                    <td class="fw-semibold">{{ sensor.name }}</td>
+                    <td>{{ sensor.get_sensor_type_display }}</td>
+                    <td>{{ sensor.weight_grams }} g</td>
+                    <td>{{ sensor.resolution_spec }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4" class="text-center text-muted">No sensor payloads registered yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

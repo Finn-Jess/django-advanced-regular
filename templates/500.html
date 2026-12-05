@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}500 Ground Control Fault | AeroGrid{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold text-warning">500</h1>
+    <p class="lead">Internal Ground Control Server Error. Engineering has been notified.</p>
+    <a href="{% url 'missions:home' %}" class="btn btn-dark">Return to Base</a>
+</div>
+{% endblock %}

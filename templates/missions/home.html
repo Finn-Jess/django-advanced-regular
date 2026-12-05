@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}AeroGrid | Autonomous Aerial Infrastructure Inspection{% endblock %}
+{% block content %}
+<div class="hero-banner p-5 mb-4">
+    <h1 class="display-6 fw-bold">Autonomous Drone Fleet & Infrastructure Inspection</h1>
+    <p class="lead text-light opacity-75">Coordinate multi-UAV LiDAR & thermal sorties across energy grids, solar arrays, and civil bridges with real-time telemetry processing.</p>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'fleet:drone_list' %}" class="btn btn-info fw-semibold">Explore Active Fleet</a>
+        <a href="{% url 'missions:mission_list' %}" class="btn btn-outline-light">View Flight Missions</a>
+    </div>
+</div>
+
+<div class="row g-3 text-center">
+    <div class="col-md-3"><div class="card p-3"><div class="h2 fw-bold text-primary">{{ total_drones }}</div><div class="text-muted small">Registered UAVs</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="h2 fw-bold text-success">{{ ready_drones }}</div><div class="text-muted small">Flight Ready</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="h2 fw-bold text-info">{{ active_missions }}</div><div class="text-muted small">Active / Scheduled Sorties</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="h2 fw-bold text-dark">{{ sites_count }}</div><div class="text-muted small">Inspection Sectors</div></div></div>
+</div>
+{% endblock %}

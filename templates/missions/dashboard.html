@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load aerogrid_tags %}
+{% block title %}Command Center | AeroGrid{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Operations Command Center</h1>
+    <div class="d-flex gap-2">
+        <a href="{% url 'missions:mission_create' %}" class="btn btn-primary btn-sm">+ Schedule Mission</a>
+        <a href="{% url 'maintenance:ticket_create' %}" class="btn btn-warning btn-sm">+ Log Maintenance Ticket</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card p-3"><strong>Total Fleet:</strong> {{ stats.total_drones }}</div></div>
+    <div class="col-md-3"><div class="card p-3"><strong>Ready UAVs:</strong> {{ stats.ready_drones }}</div></div>
+    <div class="col-md-3"><div class="card p-3"><strong>Total Missions:</strong> {{ stats.missions_total }}</div></div>
+    <div class="col-md-3"><div class="card p-3"><strong>Open Tickets:</strong> {{ stats.open_tickets }}</div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h2 class="h5 mb-3">Recent Flight Missions</h2>
+            <ul class="list-group list-group-flush">
+                {% for m in recent_missions %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <a href="{% url 'missions:mission_detail' m.pk %}" class="text-decoration-none fw-semibold">{{ m.mission_code }} — {{ m.title }}</a>
+                        <span class="badge {{ m.status|status_badge }}">{{ m.get_status_display }}</span>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted px-0">No missions scheduled yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h2 class="h5 mb-3">Open Maintenance Alerts</h2>
+            <ul class="list-group list-group-flush">
+                {% for t in open_tickets %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <a href="{% url 'maintenance:ticket_detail' t.pk %}" class="text-decoration-none">{{ t.drone.callsign }}: {{ t.issue_title }}</a>
+                        <span class="badge bg-danger">{{ t.priority }}</span>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted px-0">All airframes clear of open service tickets.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

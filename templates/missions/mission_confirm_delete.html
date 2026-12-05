@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Cancel Mission | AeroGrid{% endblock %}
+{% block content %}
+<div class="card p-4 border-danger">
+    <h2 class="h4 text-danger">Cancel & Delete Mission {{ object.mission_code }}?</h2>
+    <p>Confirm deletion of sortie <strong>{{ object.title }}</strong> scheduled at {{ object.site.name }}.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm Deletion</button>
+        <a href="{% url 'missions:mission_detail' object.pk %}" class="btn btn-outline-secondary">Keep Mission</a>
+    </form>
+</div>
+{% endblock %}

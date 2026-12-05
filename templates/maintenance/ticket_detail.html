@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Ticket #{{ ticket.pk }} | AeroGrid{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Ticket #{{ ticket.pk }}: {{ ticket.issue_title }}</h1>
+        {% if user == ticket.reported_by or user.is_superuser %}
+            <div class="d-flex gap-2">
+                <a href="{% url 'maintenance:ticket_edit' ticket.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+                <a href="{% url 'maintenance:ticket_delete' ticket.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+            </div>
+        {% endif %}
+    </div>
+    <p><strong>Aircraft:</strong> {{ ticket.drone.callsign }} ({{ ticket.drone.serial_number }})</p>
+    <p><strong>Priority:</strong> {{ ticket.get_priority_display }} | <strong>Reported By:</strong> {{ ticket.reported_by.username }}</p>
+    <div class="p-3 bg-light border rounded mb-3">{{ ticket.diagnostics_notes }}</div>
+    <a href="{% url 'maintenance:ticket_list' %}" class="btn btn-outline-secondary btn-sm">Back to Maintenance</a>
+</div>
+{% endblock %}

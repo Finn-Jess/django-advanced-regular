@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Maintenance Tickets | AeroGrid{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Airframe Maintenance & Service Tickets</h1>
+    <a href="{% url 'maintenance:ticket_create' %}" class="btn btn-primary btn-sm">+ Log Service Ticket</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered bg-white">
+        <thead class="table-dark">
+            <tr><th>ID</th><th>UAV</th><th>Issue</th><th>Priority</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+                <tr>
+                    <td>#{{ ticket.pk }}</td>
+                    <td>{{ ticket.drone.callsign }}</td>
+                    <td>{{ ticket.issue_title }}</td>
+                    <td>{{ ticket.get_priority_display }}</td>
+                    <td>{% if ticket.is_resolved %}<span class="badge bg-success">Resolved</span>{% else %}<span class="badge bg-danger">Open</span>{% endif %}</td>
+                    <td><a href="{% url 'maintenance:ticket_detail' ticket.pk %}" class="btn btn-sm btn-outline-primary">Open</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center text-muted">No maintenance tickets logged.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

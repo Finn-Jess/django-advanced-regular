@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load aerogrid_tags %}
+{% block title %}Flight Missions | AeroGrid{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Flight Missions</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'missions:mission_create' %}" class="btn btn-primary btn-sm">+ Schedule Mission</a>
+    {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="status" class="form-select">
+            <option value="">All Mission Statuses</option>
+            {% for val, label in status_choices %}
+                <option value="{{ val }}" {% if current_status == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2"><button type="submit" class="btn btn-dark w-100">Filter</button></div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover bg-white border">
+        <thead class="table-dark">
+            <tr><th>Code</th><th>Mission Title</th><th>Sector Site</th><th>Commander</th><th>Window</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for mission in missions %}
+                <tr>
+                    <td class="fw-bold">{{ mission.mission_code }}</td>
+                    <td>{{ mission.title }}</td>
+                    <td>{{ mission.site.name }}</td>
+                    <td>{{ mission.commander.username }}</td>
+                    <td class="small">{{ mission.scheduled_start|date:"Y-m-d H:i" }}</td>
+                    <td><span class="badge {{ mission.status|status_badge }}">{{ mission.get_status_display }}</span></td>
+                    <td><a href="{% url 'missions:mission_detail' mission.pk %}" class="btn btn-sm btn-outline-primary">Details</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="7" class="text-center text-muted">No flight missions found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load aerogrid_tags %}
+{% block title %}{{ mission.mission_code }} | AeroGrid{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <h1 class="h3 mb-1">{{ mission.mission_code }}: {{ mission.title }}</h1>
+            <span class="badge {{ mission.status|status_badge }}">{{ mission.get_status_display }}</span>
+            <span class="text-muted small ms-2">Commander: {{ mission.commander.username }}</span>
+        </div>
+        {% if user.is_authenticated %}
+            <div class="d-flex gap-2">
+                <form method="post" action="{% url 'missions:mission_process_telemetry' mission.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-info btn-sm">Run Async Telemetry Analysis</button>
+                </form>
+                {% if user == mission.commander or user.is_superuser %}
+                    <a href="{% url 'missions:mission_edit' mission.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+                    <a href="{% url 'missions:mission_delete' mission.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <p><strong>Target Sector:</strong> {{ mission.site.name }} ({{ mission.site.get_sector_type_display }})</p>
+    <p><strong>Schedule:</strong> {{ mission.scheduled_start|date:"M d, Y H:i" }} &rarr; {{ mission.scheduled_end|date:"M d, Y H:i" }}</p>
+
+    <h3 class="h6 mt-3">Assigned UAV Squadron</h3>
+    <ul class="list-group mb-3">
+        {% for drone in mission.assigned_drones.all %}
+            <li class="list-group-item d-flex justify-content-between">
+                <a href="{% url 'fleet:drone_detail' drone.pk %}">{{ drone.callsign }} ({{ drone.serial_number }})</a>
+                <span class="badge {{ drone.status|status_badge }}">{{ drone.get_status_display }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="alert alert-secondary mb-3">
+        <strong>Async Telemetry Pipeline Report:</strong><br>
+        {{ mission.telemetry_summary|default:"No telemetry package compiled yet. Click 'Run Async Telemetry Analysis' above." }}
+    </div>
+
+    <a href="{% url 'missions:mission_list' %}" class="btn btn-outline-secondary btn-sm">Back to Missions</a>
+</div>
+{% endblock %}

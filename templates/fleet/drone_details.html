@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load aerogrid_tags %}
+{% block title %}{{ drone.callsign }} | AeroGrid{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h3 mb-1">{{ drone.callsign }} <span class="badge {{ drone.status|status_badge }}">{{ drone.get_status_display }}</span></h1>
+            <p class="text-muted mb-0">Serial: <code>{{ drone.serial_number }}</code> &bull; Manufacturer: {{ drone.manufacturer }}</p>
+        </div>
+        {% if user.is_authenticated %}
+            <div class="d-flex gap-2">
+                <a href="{% url 'fleet:drone_edit' drone.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+                <a href="{% url 'fleet:drone_delete' drone.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if drone.blueprint_image %}
+        <img src="{{ drone.blueprint_image.url }}" alt="{{ drone.callsign }}" class="img-fluid rounded mb-3" style="max-height:260px;">
+    {% endif %}
+
+    {% payload_utilization_pct drone.current_payload_weight drone.max_payload_grams as load_pct %}
+    <div class="mb-3">
+        <div class="d-flex justify-content-between small mb-1">
+            <span>Payload Load: {{ drone.current_payload_weight|grams_to_kg }} / {{ drone.max_payload_grams|grams_to_kg }}</span>
+            <span>{{ load_pct }}%</span>
+        </div>
+        <div class="progress" style="height: 10px;">
+            <div class="progress-bar bg-info" style="width: {{ load_pct }}%;"></div>
+        </div>
+    </div>
+
+    <h3 class="h6 mt-3">Mounted Sensor Payloads</h3>
+    <ul class="list-group mb-3">
+        {% for sensor in drone.installed_sensors.all %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{{ sensor.name }} ({{ sensor.get_sensor_type_display }})</span>
+                <span class="text-muted">{{ sensor.weight_grams }} g &bull; {{ sensor.resolution_spec }}</span>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-muted">No sensors mounted on this airframe.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'fleet:drone_list' %}" class="btn btn-outline-secondary btn-sm">Back to Fleet</a>
+</div>
+{% endblock %}
